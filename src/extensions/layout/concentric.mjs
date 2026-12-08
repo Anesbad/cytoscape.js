@@ -7,6 +7,7 @@ let defaults = {
   startAngle: 3 / 2 * Math.PI, // where nodes start in radians
   sweep: undefined, // how many radians should be between the first and last node (defaults to full circle)
   clockwise: true, // whether the layout should go clockwise (true) or counterclockwise/anticlockwise (false)
+  reverseOrder: false,
   equidistant: false, // whether levels have an equal radial distance betwen them, may cause bounding box overflow
   minNodeSpacing: 10, // min spacing between outside of nodes (used for radius adjustment)
   boundingBox: undefined, // constrain layout bounds; { x1, y1, x2, y2 } or { x1, y1, w, h }
@@ -83,9 +84,9 @@ ConcentricLayout.prototype.run = function(){
     maxNodeSize = Math.max( maxNodeSize, nbb.w, nbb.h );
   }
 
-  // sort node values in descreasing order
+  // sort node values based on reverseOrder option
   nodeValues.sort( function( a, b ){
-    return b.value - a.value;
+    return options.reverseOrder ? a.value - b.value : b.value - a.value;
   } );
 
   let levelWidth = options.levelWidth( nodes );

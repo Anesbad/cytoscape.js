@@ -60,4 +60,47 @@ describe('Layout concentric', function(){
     expect( distances.distanceA ).to.be.greaterThan( distances.distanceB );
   });
 
+  it('reverses ordering across multiple concentric levels', function(){
+    var cy = cytoscape({
+      headless: true,
+      elements: [
+        { data: { id: 'a', weight: 10 } },
+        { data: { id: 'b', weight: 5 } },
+        { data: { id: 'c', weight: 1 } }
+      ]
+    });
+
+    var layout = cy.layout({
+      name: 'concentric',
+      animate: false,
+      fit: false,
+      reverseOrder: true,
+      boundingBox: { x1: 0, y1: 0, w: 500, h: 500 },
+      concentric: function( node ){
+        return node.data('weight');
+      },
+      levelWidth: function(){
+        return 1;
+      }
+    });
+
+    layout.run();
+
+    var center = { x: 250, y: 250 };
+
+    function distance( id ){
+      var pos = cy.$('#' + id).position();
+
+      return Math.sqrt(
+        Math.pow(pos.x - center.x, 2) +
+        Math.pow(pos.y - center.y, 2)
+      );
+    }
+
+    expect( distance('c') ).to.be.lessThan( distance('b') );
+    expect( distance('b') ).to.be.lessThan( distance('a') );
+
+    cy.destroy();
+  });
+
 });

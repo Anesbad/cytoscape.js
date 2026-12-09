@@ -6393,7 +6393,8 @@ declare namespace cytoscape {
         sweep?: number;
         // whether the layout should go clockwise (true) or counterclockwise/anticlockwise (false)
         clockwise?: boolean;
-
+        // whether to reverse the node value ordering
+        reverseOrder?: boolean;
         // whether levels have an equal radial distance betwen them, may cause bounding box overflow
         equidistant?: boolean;
         minNodeSpacing?: number; // min spacing between outside of nodes (used for radius adjustment)

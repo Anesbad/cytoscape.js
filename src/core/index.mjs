@@ -4,6 +4,7 @@ import Collection from '../collection/index.mjs';
 import * as is from '../is.mjs';
 import Promise from '../promise.mjs';
 
+import accessibility from './accessibility.mjs';
 import addRemove from './add-remove.mjs';
 import animation from './animation/index.mjs';
 import events from './events.mjs';
@@ -504,6 +505,7 @@ util.extend( corefn, {
 corefn.$id = corefn.getElementById;
 
 [
+  accessibility,
   addRemove,
   animation,
   events,

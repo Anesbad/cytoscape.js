@@ -54,6 +54,7 @@ An instance of Cytoscape.js has a number of options that can be set on initialis
   <a href="#init-opts/autoungrabify">autoungrabify</a>: false,
   <a href="#init-opts/autounselectify">autounselectify</a>: false,
   <a href="#init-opts/multiClickDebounceTime">multiClickDebounceTime</a>: 250,
+  <a href="#init-opts/accessibility">accessibility</a>: false,
 
   // rendering options:
   <a href="#init-opts/headless">headless</a>: false,
@@ -133,6 +134,18 @@ An instance of Cytoscape.js has a number of options that can be set on initialis
 
 <span id="init-opts/multiClickDebounceTime"></span>
 **`multiClickDebounceTime`** : Debouce time in milliseconds to check for `dblclick` event before executing the `oneclick` event
+
+<span id="init-opts/accessibility"></span>
+**`accessibility`** : Whether the graph can be explored with the keyboard and a screen reader (default `false`).  The container can be focused with the Tab key, and Tab leaves the graph as usual.  When the container is focused:
+
+ * The arrow keys move to the connected node that best matches the direction.  If there is none, the current node stays the same.  If there is no current node, the first visible node is used.
+ * Page Down and Page Up move to the next or previous visible node in the graph's order, even if it is not connected, and wrap around at the ends.  If there is no current node, Page Down starts at the first visible node and Page Up starts at the last.
+ * Enter selects or unselects the current node.  As with a tap, other elements are unselected if `selectionType` is `'single'`.
+ * Escape clears the highlight.
+
+The current node is marked with a high-contrast border and is panned into view if necessary.  The border is placed over the graph, so it does not change the node's style and it is not included in exported images.  Screen readers announce the node, e.g. "Node A, 3 connections, selected", using the node's `label` style, its `label` data, or its ID, in that order.
+
+The container is given `tabindex`, `role`, and `aria-label` attributes unless it already has them.  It is best to set your own `aria-label` that describes your graph.  This option has no effect on a headless instance.
 
 
 ### Rendering options

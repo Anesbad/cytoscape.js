@@ -27,3 +27,14 @@ label { position: absolute; margin-top: -0.25em; font-size: 0.65em; margin-left:
 
 body.commands-shown #commands { display: block !important; }
 body.commands-shown #cytoscape { right: 15.5em !important; }
+#add-remove-error {
+  color: #d32f2f;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 5px 0;
+  overflow-wrap: break-word;
+}
+
+#add-remove-error:empty {
+  display: none;
+}

@@ -1,3 +1,4 @@
+
 /* global $, cy,  */
 
 (function(){
@@ -7,15 +8,29 @@
     return 'ele' + ( ++idCounter );
   }
 
+  // Validate node and edge quantities
   function number(group){
     var input = $('#' + group + '-number');
-    var val = parseInt( input.value );
+    var raw = input.value.trim();
 
-    if( isNaN(val) ){
+    if( raw === '' ){
       return 0;
     }
 
+    var val = Number(raw);
+
+    if( !/^\d+$/.test(raw) || !Number.isSafeInteger(val) ){
+      throw new Error(
+        'Please enter a non-negative whole number for ' + group + '.'
+      );
+    }
+
     return val;
+  }
+
+  // Display error messages on the webpage
+  function showError(message){
+    $('#add-remove-error').textContent = message;
   }
 
   function time(callback){
@@ -27,25 +42,62 @@
   }
 
   $('#add-elements-button').addEventListener('click', function(){
-    var n = number('nodes');
-    var e = number('edges');
+
+    // Clear previous error message
+    showError('');
+
+    var n;
+    var e;
+
+    // Validate both inputs before adding elements
+    try {
+      n = number('nodes');
+      e = number('edges');
+    } catch(error){
+      showError(error.message);
+      return;
+    }
+
+    // Prevent empty operations
+    if( n === 0 && e === 0 ){
+      showError('Please enter a quantity to add.');
+      return;
+    }
+
+    // Prevent edge creation when no nodes are available
+    if( n === 0 && e > 0 && cy.nodes().length === 0 ){
+      showError('Please add nodes before adding edges.');
+      return;
+    }
+
     var width = cy.width();
     var height = cy.height();
 
     var nodes = [];
+
     for(var i = 0; i < n; i++){
       nodes.push({
         group: 'nodes',
-        data: { id: makeId(), weight: Math.round( Math.random() * 100 ) },
-        position: { x: Math.random() * width, y: Math.random() * height }
+        data: {
+          id: makeId(),
+          weight: Math.round( Math.random() * 100 )
+        },
+        position: {
+          x: Math.random() * width,
+          y: Math.random() * height
+        }
       });
     }
 
+    // Use existing nodes if no new nodes are added
+    var pool = nodes.length > 0 ? nodes : cy.nodes().jsons();
+
     function randNodeId(){
-      return nodes[ Math.round(Math.random() * (nodes.length - 1)) ].data.id;
+      return pool[ Math.floor(Math.random() * pool.length) ].data.id;
     }
 
     var edges = [];
+
     for(var i = 0; i < e; i++){
       edges.push({
         group: 'edges',
@@ -69,6 +121,8 @@
   });
 
   $('#remove-selected-button').addEventListener('click', function(){
+    showError('');
+
     var eles = cy.elements(':selected');
 
     time(function(){

@@ -2377,7 +2377,7 @@ declare namespace cytoscape {
          * Set several particular style property values.
          * @param obj An object of style property name-value pairs to set.
          */
-        style(obj: object): this;
+        style(obj: CssStyleDeclaration): this;
         /**
          * Get a name-value pair object containing visual style properties and their values for the element.
          */

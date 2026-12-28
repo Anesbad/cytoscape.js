@@ -4,6 +4,7 @@ import * as util from '../../../../util/index.mjs';
 import Map from '../../../../map.mjs';
 import {getRoundCorner} from "../../../../round.mjs";
 import {endsWith} from "../../../../util/index.mjs";
+import { recoverInvalidEdgeGeometry } from "./edge-recovery.mjs";
 
 const AVOID_IMPOSSIBLE_BEZIER_CONSTANT = 0.01;
 const AVOID_IMPOSSIBLE_BEZIER_CONSTANT_L = Math.sqrt(2 * AVOID_IMPOSSIBLE_BEZIER_CONSTANT);
@@ -991,6 +992,8 @@ BRp.findEdgeControlPoints = function( edges ){
       this.findEndpoints( edge );
 
       this.tryToCorrectInvalidPoints( edge, passedPairInfo );
+
+      recoverInvalidEdgeGeometry(this, edge, passedPairInfo, i);
 
       this.checkForInvalidEdgeWarning( edge );
 

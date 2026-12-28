@@ -101,6 +101,12 @@ let elesfn = ({
       return newPos;
     }, getMemoizeKey );
 
+    // Calculate all positions before applying the layout.
+    // Preserve existing positions if a calculation fails.
+    for( let i = 0; i < nodes.length; i++ ){
+      getFinalPos( nodes[i], i );
+    }
+
     if( options.animate ){
       for( let i = 0; i < nodes.length; i++ ){
         let node = nodes[ i ];

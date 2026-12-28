@@ -11,8 +11,7 @@ let corefn = ({
     let renderer = this._private.renderer;
     options = options || {};
 
-    options.bg = options.bg || '#fff';
-
+    options = { ...options, bg: options.bg || '#fff' };
     return renderer.jpg( options );
   }
 

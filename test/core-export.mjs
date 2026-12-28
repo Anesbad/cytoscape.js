@@ -116,4 +116,12 @@ describe('Core export', function(){
 
     expect(exportImage).to.throw;
   });
+
+    it('exports JPEG with read-only options', function(){
+    const options = Object.freeze({ quality: 0.8 });
+    cy._private.renderer.jpg = exportOptions => exportOptions;
+
+    expect(cy.jpg(options)).to.deep.equal({ quality: 0.8, bg: '#fff' });
+    expect(options).to.deep.equal({ quality: 0.8 });
+  });
 });

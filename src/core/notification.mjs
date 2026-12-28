@@ -36,10 +36,15 @@ let corefn = ({
     return this;
   },
 
+  // 改动 1：保存并恢复原状态 + try...finally 防止抛错后通知永久关闭
   noNotifications: function( callback ){
+    let prev = this.notifications();
     this.notifications( false );
-    callback();
-    this.notifications( true );
+    try {
+      callback();
+    } finally {
+      this.notifications( prev );
+    }
   },
 
   batching: function(){
@@ -66,7 +71,7 @@ let corefn = ({
   endBatch: function(){
     let _p = this._private;
 
-    if( _p.batchCount === 0 ){ return this; }
+    if( !_p.batchCount ){ return this; }
 
     _p.batchCount--;
 
@@ -75,10 +80,14 @@ let corefn = ({
       _p.batchStyleEles.updateStyle();
 
       let renderer = this.renderer();
+      let notifications = _p.batchNotifications || {};
+      _p.batchNotifications = {};
+
+      if( this.destroyed() || !renderer ){ return this; }
 
       // notify the renderer of queued eles and event types
-      Object.keys( _p.batchNotifications ).forEach( eventName => {
-        let eles = _p.batchNotifications[eventName];
+      Object.keys( notifications ).forEach( eventName => {
+        let eles = notifications[eventName];
 
         if( eles.empty() ){
           renderer.notify( eventName );
@@ -93,8 +102,11 @@ let corefn = ({
 
   batch: function( callback ){
     this.startBatch();
-    callback();
-    this.endBatch();
+    try {
+      callback();
+    } finally {
+      this.endBatch();
+    }
 
     return this;
   },

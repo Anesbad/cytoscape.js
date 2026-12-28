@@ -95,6 +95,20 @@ describe('Renderer edge geometry recovery', function(){
     });
   });
 
+  it('keeps explicitly straight edges straight when their nodes coincide', function(){
+    withRenderer([node('a', 200, 200), node('b', 200, 200), edge('ab', 'a', 'b')], (cy, r, recalculate) => {
+      const ab = cy.$id('ab');
+      ab.style('curve-style', 'straight');
+      recalculate();
+      assert.equal(ab._private.rscratch.edgeType, 'straight');
+
+      cy.$id('b').position({ x: 400, y: 200 });
+      recalculate();
+      assertDrawable(ab);
+      assert.equal(ab._private.rscratch.edgeType, 'straight');
+    });
+  });
+
   it('recalculates after moving close nodes apart and together again', function(){
     withRenderer([node('a', 200, 200), node('b', 210, 200), edge('ab', 'a', 'b')], (cy, r, recalc) => {
       const e = cy.$id('ab');

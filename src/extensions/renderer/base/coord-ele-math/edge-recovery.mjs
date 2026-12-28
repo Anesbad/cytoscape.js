@@ -26,20 +26,20 @@ export function recoverInvalidEdgeGeometry(renderer, edge, pairInfo, index){
   if( !invalid ){ return false; }
   const src = edge.source()[0];
   const tgt = edge.target()[0];
+  const isLoop = src === tgt && rs.edgeType === 'self';
+  const curve = edge.pstyle('curve-style').value;
+  // Only curves can take a detour around overlapping nodes. A bundled Bezier
+  // may have a straight middle edge, so check the requested style, not rs.edgeType.
+  if( !isLoop && (rs.edgeType === 'compound' || !['bezier', 'unbundled-bezier'].includes(curve)
+    || edge.pstyle('source-endpoint').value !== 'outside-to-node'
+    || edge.pstyle('target-endpoint').value !== 'outside-to-node') ){ return false; }
+
   const s = src.position();
   const t = tgt.position();
   const sRadius = nodeRadius(src);
   const tRadius = nodeRadius(tgt);
   const clearance = edgeClearance(renderer, edge);
   if( !finite([s.x, s.y, t.x, t.y, sRadius, tRadius, clearance]) ){ return false; }
-
-  const isLoop = src === tgt && rs.edgeType === 'self';
-  const curve = edge.pstyle('curve-style').value;
-  // Preserve explicit/manual endpoint semantics, compound loops and specialised
-  // edge types. Those need their own recovery policy.
-  if( !isLoop && (rs.edgeType === 'compound' || !['bezier', 'unbundled-bezier', 'straight'].includes(curve)
-    || edge.pstyle('source-endpoint').value !== 'outside-to-node'
-    || edge.pstyle('target-endpoint').value !== 'outside-to-node') ){ return false; }
 
   const oldType = rs.edgeType;
   const oldPoints = rs.ctrlpts;

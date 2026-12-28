@@ -41,8 +41,8 @@ test('recovers missing self-loops and parallel edges in a real canvas', async ({
   await expect.poll(() => page.evaluate(() => window.cy.$id('loop').selected())).toBe(true);
 
   // Force recovery again after moving the overlapping nodes apart and together.
-  await page.evaluate(() => window.cy.$id('b').position({ x: 800, y: 300 }));
+  await page.evaluate(() => { window.cy.$id('b').position({ x: 800, y: 300 }); });
   await expect.poll(countDrawable).toBe(4);
-  await page.evaluate(() => window.cy.$id('b').position({ x: 630, y: 300 }));
+  await page.evaluate(() => { window.cy.$id('b').position({ x: 630, y: 300 }); });
   await expect.poll(countDrawable).toBe(4);
 });

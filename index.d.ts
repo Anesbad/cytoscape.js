@@ -343,6 +343,16 @@ declare namespace cytoscape {
          * The default value is 250.
          */
         multiClickDebounceTime?: number;
+        /**
+         * Whether the graph can be explored with the keyboard and a screen reader.
+         * When the container is focused, the arrow keys move between connected nodes,
+         * Page Down and Page Up move through all visible nodes in order,
+         * Enter selects or unselects the current node, and Escape clears the highlight.
+         * This has no effect on a headless instance.
+         *
+         * The default value is false.
+         */
+        accessibility?: boolean;
 
         ///////////////////////////////////////
         // rendering options:

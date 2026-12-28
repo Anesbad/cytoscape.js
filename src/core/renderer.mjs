@@ -72,10 +72,14 @@ let corefn = ({
     cy._private.renderer = new RendererProto( rOpts );
 
     this.notify('init');
+
+    cy.initAccessibility();
   },
 
   destroyRenderer: function(){
     let cy = this;
+
+    cy.destroyAccessibility();
 
     cy.notify('destroy'); // destroy the renderer
 

@@ -98,6 +98,16 @@ declare namespace cytoscape {
 
     type CssStyleDeclaration = Css.Node | Css.Edge;
 
+    /** Match the camelCase aliases accepted by the style parser. */
+    type CamelCaseStyleKey<Key extends string> = Key extends `${infer First}-${infer Rest}`
+        ? `${First}${Capitalize<CamelCaseStyleKey<Rest>>}`
+        : Key;
+
+    /** A style override may also clear an individual property. */
+    type StyleBypass<Style> = {
+        [Key in keyof Style as Key | CamelCaseStyleKey<Key & string>]?: Style[Key] | null | "";
+    };
+
     interface ElementDefinition {
         group?: ElementGroup;
         data: NodeDataDefinition | EdgeDataDefinition;
@@ -2387,7 +2397,7 @@ declare namespace cytoscape {
          * Set several particular style property values.
          * @param obj An object of style property name-value pairs to set.
          */
-        style(obj: object): this;
+        style(obj: StyleBypass<CssStyleDeclaration>): this;
         /**
          * Get a name-value pair object containing visual style properties and their values for the element.
          */

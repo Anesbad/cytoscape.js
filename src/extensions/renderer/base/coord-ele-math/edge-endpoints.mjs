@@ -1,5 +1,5 @@
 import * as math from '../../../../math.mjs';
-import * as is from '../../../../is.mjs';
+import { hasFiniteEndpoints } from './edge-recovery.mjs';
 import {endsWith} from "../../../../util/index.mjs";
 import { labelHalign, labelValign } from '../../../../style/align.mjs';
 
@@ -312,7 +312,7 @@ BRp.findEndpoints = function( edge ){
   rs.arrowStartY = arrowStart[1];
 
   if( hasEndpts ){
-    if( !is.number( rs.startX ) || !is.number( rs.startY ) || !is.number( rs.endX ) || !is.number( rs.endY ) ){
+    if( !hasFiniteEndpoints(rs) ){
       rs.badLine = true;
     } else {
       rs.badLine = false;
